@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Questionário Pré-Colonoscopia | Clínica Brasília</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); background: #f4f6f8; color: #222; }
+  fieldset { min-width: 0; }
+  input, textarea, button { font-family: inherit; }
+  input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; vertical-align: middle; }
+  button { min-height: 48px; touch-action: manipulation; }
+  textarea { width: 100%; min-height: 90px; padding: 8px; border: 1px solid #c7d0d6; border-radius: 6px; }
+  @media (max-width: 480px) {
+    body { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    h1 { font-size: 1.55rem; }
+    .row > div { min-width: 100%; }
+    .options { gap: 6px; }
+    .options label { padding: 8px 10px; }
+  }
+  h1 { color: #0b6b8a; text-align: center; }
+  h2 { color: #0b6b8a; border-bottom: 2px solid #0b6b8a; padding-bottom: 4px; margin-top: 24px; }
+  fieldset { background: #fff; border: 1px solid #d6dde2; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  legend { font-weight: 600; color: #0b6b8a; padding: 0 6px; }
+  label { display: block; margin: 6px 0; }
+  input[type=text], input[type=number], input[type=tel], input[type=date] { width: 100%; padding: 8px; border: 1px solid #c7d0d6; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
+  textarea { font-size: 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 140px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .options label { background: #eef3f6; padding: 6px 10px; border-radius: 18px; cursor: pointer; font-size: 14px; }
+  .options input { margin-right: 4px; }
+  .warn { background: #fff4d6; border-left: 4px solid #e0a800; padding: 8px 10px; border-radius: 6px; font-size: 14px; }
+  .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  button { padding: 14px; font-size: 16px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; }
+  .btn-wpp { background: #25D366; color: white; }
+  .btn-copy { background: #0b6b8a; color: white; }
+  .btn-print { background: #6c757d; color: white; }
+  .footer { text-align: center; color: #666; font-size: 13px; margin-top: 20px; }
+  @media print {
+    body { max-width: none; padding: 0; background: #fff; color: #000; }
+    h1, h2, legend { color: #000; }
+    h2 { border-color: #777; }
+    details, .actions, .footer { display: none !important; }
+    fieldset { break-inside: avoid; page-break-inside: avoid; border-color: #999; }
+    button { display: none !important; }
+  }
+
+  /* ---- Ajustes iOS ---- */
+  html { -webkit-text-size-adjust: 100%; }
+  input[type=text], input[type=number], input[type=tel], input[type=date], textarea { -webkit-appearance: none; appearance: none; background: #fff; color: #222; }
+  input[type=date] { min-height: 40px; }
+  input[type=checkbox], input[type=radio] { flex: 0 0 auto; }
+  button { -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+
+  /* ---- Toast ---- */
+  #toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: #222; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 15px; z-index: 10001; max-width: 90%; text-align: center; display: none; }
+
+  /* ---- Janela de apoio (copiar / compartilhar) ---- */
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+  #modal.aberto { display: flex; }
+  #modal .caixa { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #modal h3 { margin: 0 0 8px; color: #0b6b8a; }
+  #modal p { margin: 0 0 10px; font-size: 14px; }
+  #modal textarea { height: 160px; font-size: 16px; }
+  #modal .botoes { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .btn-sec { background: #e3e8ec; color: #222; }
+
+  /* ---- Resumo para impressão ---- */
+  #resumo { display: none; background: #fff; color: #000; padding: 16px; border-radius: 10px; }
+  body.modo-resumo > *:not(#resumo):not(#toast):not(#modal):not(script) { display: none !important; }
+  body.modo-resumo #resumo { display: block; }
+  #resumo .barra { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  #resumo .dica { font-size: 13px; background: #fff4d6; border-left: 4px solid #e0a800; padding: 8px 10px; border-radius: 6px; margin-bottom: 14px; }
+  #resumo h1 { margin: 0; color: #000; font-size: 1.3rem; }
+  #resumo .emissao { text-align: center; font-size: 12px; color: #444; margin: 4px 0 12px; }
+  #resumo h2 { color: #000; border-bottom: 1px solid #777; font-size: 1.05rem; margin: 16px 0 6px; }
+  #resumo table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #resumo td { border-bottom: 1px solid #ddd; padding: 5px 4px; vertical-align: top; }
+  #resumo td:first-child { width: 48%; font-weight: 600; }
+  #resumo .assinatura { margin-top: 36px; border-top: 1px solid #000; width: 70%; padding-top: 4px; font-size: 13px; }
+  @page { margin: 14mm; }
+  @media print {
+    #toast, #modal, #resumo .barra, #resumo .dica { display: none !important; }
+    body.modo-resumo { background: #fff; }
+    #resumo { padding: 0; border-radius: 0; }
+    #resumo h2 { break-after: avoid; page-break-after: avoid; }
+    #resumo tr { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<h1>CLÍNICA BRASÍLIA</h1>
+<h1>Questionário Pré-Colonoscopia</h1>
+<p>Prezado(a) paciente, responda as perguntas abaixo com atenção. Essas informações são importantes para a sua segurança no exame.</p>
+
+<details>
+<summary><b>Como enviar (mais fácil):</b></summary>
+<ol>
+  <li>Preencha o formulário</li>
+  <li>Clique no botão verde <b>"Enviar pelo WhatsApp"</b> no final</li>
+  <li>Escolha o contato da clínica e envie</li>
+</ol>
+</details>
+
+<form id="form">
+<h2>Seus dados</h2>
+<fieldset>
+  <div class="row">
+    <div><label>Nome completo *</label><input type="text" id="nome" required></div>
+    <div><label>Data de nascimento *</label><input type="date" id="nasc" required></div>
+  </div>
+  <div class="row">
+    <div><label>Idade</label><input type="number" id="idade" min="0" max="120"></div>
+    <div><label>Telefone / WhatsApp</label><input type="tel" id="tel"></div>
+  </div>
+  <div class="row">
+    <div><label>Peso (kg)</label><input type="number" id="peso" step="0.1"></div>
+    <div><label>Altura (m)</label><input type="number" id="altura" step="0.01"></div>
+  </div>
+</fieldset>
+
+<h2>Histórico de Saúde</h2>
+
+<fieldset>
+  <legend>1. Possui alguma doença crônica?</legend>
+  <div class="options">
+    <label><input type="radio" name="q1" value="Não" checked> Não</label>
+    <label><input type="radio" name="q1" value="Sim"> Sim</label>
+  </div>
+  <div class="options" style="margin-top:8px;">
+    <label><input type="checkbox" class="q1_opt" value="Hipertensão"> Hipertensão</label>
+    <label><input type="checkbox" class="q1_opt" value="Diabetes"> Diabetes</label>
+    <label><input type="checkbox" class="q1_opt" value="Doença renal"> Doença renal</label>
+    <label><input type="checkbox" class="q1_opt" value="Doença hepática"> Doença hepática</label>
+    <label><input type="checkbox" class="q1_opt" value="Doença da tireoide"> Doença da tireoide</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>2. Possui alguma doença cardíaca?</legend>
+  <div class="options">
+    <label><input type="radio" name="q2" value="Não" checked> Não</label>
+    <label><input type="radio" name="q2" value="Sim"> Sim</label>
+  </div>
+  <div class="options" style="margin-top:8px;">
+    <label><input type="checkbox" class="q2_opt" value="Infarto prévio"> Infarto prévio</label>
+    <label><input type="checkbox" class="q2_opt" value="Insuficiência cardíaca"> Insuficiência cardíaca</label>
+    <label><input type="checkbox" class="q2_opt" value="Arritmia"> Arritmia</label>
+    <label><input type="checkbox" class="q2_opt" value="Marca-passo"> Marca-passo</label>
+    <label><input type="checkbox" class="q2_opt" value="Stent"> Stent</label>
+    <label><input type="checkbox" class="q2_opt" value="Cirurgia cardíaca"> Cirurgia cardíaca</label>
+    <label><input type="checkbox" class="q2_opt" value="Valvopatia"> Valvopatia</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>3. Possui alguma doença pulmonar?</legend>
+  <div class="options">
+    <label><input type="radio" name="q3" value="Não" checked> Não</label>
+    <label><input type="radio" name="q3" value="Sim"> Sim</label>
+  </div>
+  <div class="options" style="margin-top:8px;">
+    <label><input type="checkbox" class="q3_opt" value="Asma"> Asma</label>
+    <label><input type="checkbox" class="q3_opt" value="DPOC"> DPOC</label>
+    <label><input type="checkbox" class="q3_opt" value="Bronquite crônica"> Bronquite crônica</label>
+    <label><input type="checkbox" class="q3_opt" value="Apneia do sono"> Apneia do sono</label>
+    <label><input type="checkbox" class="q3_opt" value="Usa oxigênio em casa"> Usa oxigênio em casa</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>4. Já teve AVC ou convulsões?</legend>
+  <div class="options">
+    <label><input type="radio" name="q4" value="Não" checked> Não</label>
+    <label><input type="radio" name="q4" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>5. Possui alguma alergia?</legend>
+  <div class="options">
+    <label><input type="radio" name="q5" value="Não" checked> Não</label>
+    <label><input type="radio" name="q5" value="Sim"> Sim</label>
+  </div>
+  <div class="options" style="margin-top:8px;">
+    <label><input type="checkbox" class="q5_opt" value="Medicamentos"> Medicamentos</label>
+    <label><input type="checkbox" class="q5_opt" value="Alimentos"> Alimentos</label>
+    <label><input type="checkbox" class="q5_opt" value="Látex"> Látex</label>
+    <label><input type="checkbox" class="q5_opt" value="Contraste"> Contraste</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>6. Já fez alguma cirurgia na barriga (abdominal)?</legend>
+  <div class="options">
+    <label><input type="radio" name="q6" value="Não" checked> Não</label>
+    <label><input type="radio" name="q6" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>7. Possui bolsa de colostomia ou ileostomia?</legend>
+  <div class="options">
+    <label><input type="radio" name="q7" value="Não" checked> Não</label>
+    <label><input type="radio" name="q7" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>8. Tem dificuldade para caminhar ou precisa de acompanhante o tempo todo?</legend>
+  <div class="options">
+    <label><input type="radio" name="q8" value="Não" checked> Não</label>
+    <label><input type="radio" name="q8" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>9. Está grávida ou existe possibilidade de gravidez?</legend>
+  <div class="options">
+    <label><input type="radio" name="q9" value="Não" checked> Não</label>
+    <label><input type="radio" name="q9" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<h2>Medicamentos</h2>
+
+<fieldset>
+  <legend>10. Faz uso contínuo de medicamentos?</legend>
+  <div class="options">
+    <label><input type="radio" name="q10" value="Não" checked> Não</label>
+    <label><input type="radio" name="q10" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>11. Usa remédio para afinar o sangue (anticoagulante)?</legend>
+  <div class="options">
+    <label><input type="radio" name="q11" value="Não" checked> Não</label>
+    <label><input type="radio" name="q11" value="Sim"> Sim</label>
+  </div>
+  <div class="options" style="margin-top:8px;">
+    <label><input type="checkbox" class="q11_opt" value="Marevan"> Marevan®</label>
+    <label><input type="checkbox" class="q11_opt" value="Xarelto"> Xarelto®</label>
+    <label><input type="checkbox" class="q11_opt" value="Eliquis"> Eliquis®</label>
+    <label><input type="checkbox" class="q11_opt" value="Pradaxa"> Pradaxa®</label>
+    <label><input type="checkbox" class="q11_opt" value="Clopidogrel"> Clopidogrel</label>
+    <label><input type="checkbox" class="q11_opt" value="AAS"> AAS (Aspirina)</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>12. Usa insulina ou remédio para diabetes?</legend>
+  <div class="options">
+    <label><input type="radio" name="q12" value="Não" checked> Não</label>
+    <label><input type="radio" name="q12" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>13. Usa caneta para emagrecer ou diabetes? (Ozempic, Wegovy, Mounjaro...)</legend>
+  <div class="options">
+    <label><input type="radio" name="q13" value="Não" checked> Não</label>
+    <label><input type="radio" name="q13" value="Sim"> Sim</label>
+  </div>
+  <div class="warn" style="margin-top:8px;">
+    <b>ATENÇÃO:</b> Se usa Ozempic, Wegovy, Mounjaro, Saxenda ou Victoza, avise a clínica no agendamento. Você precisará suspender a medicação alguns dias antes do exame.
+  </div>
+</fieldset>
+
+<h2>Sedação / Anestesia</h2>
+
+<fieldset>
+  <legend>14. Já fez sedação ou anestesia antes?</legend>
+  <div class="options">
+    <label><input type="radio" name="q14" value="Não" checked> Não</label>
+    <label><input type="radio" name="q14" value="Sim"> Sim</label>
+  </div>
+  <div style="margin-top:8px;">
+    <label>Teve alguma complicação?</label>
+    <div class="options">
+      <label><input type="radio" name="q14b" value="Não" checked> Não</label>
+      <label><input type="radio" name="q14b" value="Sim"> Sim</label>
+    </div>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>15. Já teve dificuldade para acordar da anestesia?</legend>
+  <div class="options">
+    <label><input type="radio" name="q15" value="Não" checked> Não</label>
+    <label><input type="radio" name="q15" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>16. Usa prótese dentária que tira (móvel)?</legend>
+  <div class="options">
+    <label><input type="radio" name="q16" value="Não" checked> Não</label>
+    <label><input type="radio" name="q16" value="Sim"> Sim</label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>17. Você tem quantos anos?</legend>
+  <div class="options">
+    <label><input type="radio" name="q17" value="Menos de 60 anos" required> Menos de 60 anos</label>
+    <label><input type="radio" name="q17" value="60 anos ou mais" required> 60 anos ou mais</label>
+  </div>
+  <div class="warn" style="margin-top:8px;">
+    <b>Importante:</b> Quem tem 60 anos ou mais precisa trazer avaliação clínica ou risco cirúrgico recente, principalmente se tiver problemas de coração ou pulmão.
+  </div>
+</fieldset>
+
+<h2>Confirmação do Preparo</h2>
+<fieldset>
+  <label><input type="checkbox" id="conf1" required> Recebi as orientações do preparo intestinal. Entendi que se o preparo não for bem feito, o exame pode não acontecer.</label>
+  <label><input type="checkbox" id="conf2" required> Vou comparecer com um acompanhante adulto (não posso dirigir depois da sedação).</label>
+</fieldset>
+
+<fieldset>
+  <label>Observações (opcional)</label>
+  <textarea id="obs"></textarea>
+</fieldset>
+
+<fieldset>
+  <label><input type="checkbox" id="decl" required> Declaro que as informações acima são verdadeiras e vou avisar se mudar qualquer coisa antes do exame.</label>
+</fieldset>
+
+<div class="actions">
+  <button type="button" class="btn-wpp" onclick="enviarWhatsApp()">📱 Enviar pelo WhatsApp</button>
+  <button type="button" class="btn-copy" onclick="copiarTexto()">📋 Copiar texto</button>
+  <button type="button" class="btn-print" onclick="imprimirQuestionario()">🖨️ Imprimir</button>
+</div>
+</form>
+
+<div class="footer">Clínica Brasília • Questionário Pré-Colonoscopia</div>
+
+
+<!-- Resumo (usado para imprimir) -->
+<div id="resumo" aria-live="polite">
+  <div class="barra">
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+    <button type="button" class="btn-copy" onclick="compartilharTexto()">📤 Compartilhar / Salvar</button>
+    <button type="button" class="btn-sec" onclick="voltarFormulario()">← Voltar ao formulário</button>
+  </div>
+  <div class="dica">Se a janela de impressão não abrir, toque no ícone <b>Compartilhar</b> do Safari (quadrado com seta) e escolha <b>Imprimir</b>. Lá também é possível salvar como PDF.</div>
+  <div id="resumo-conteudo"></div>
+</div>
+
+<!-- Janela de apoio quando o WhatsApp não abre sozinho -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="caixa">
+    <h3 id="modal-titulo">Enviar pelo WhatsApp</h3>
+    <p id="modal-msg"></p>
+    <textarea id="modal-texto" readonly></textarea>
+    <div class="botoes">
+      <button type="button" class="btn-copy" id="modal-copiar">📋 Copiar texto</button>
+      <button type="button" class="btn-wpp" id="modal-abrir">💬 Abrir WhatsApp</button>
+      <button type="button" class="btn-copy" id="modal-share" style="display:none">📤 Compartilhar (menu do iPhone)</button>
+      <button type="button" class="btn-sec" id="modal-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO
+   Para enviar direto ao número da clínica, preencha com DDI+DDD+número,
+   somente dígitos. Exemplo: '5561999998888'. Deixe '' para o paciente
+   escolher o contato na hora.
+   ========================================================== */
+var WHATSAPP_CLINICA = '';
+var LIMITE_URL = 3500; // acima disso o link do WhatsApp pode falhar no iOS
+
+/* ---------- utilidades ---------- */
+function $(id) { return document.getElementById(id); }
+
+var toastTimer = null;
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { t.style.display = 'none'; }, 3500);
+}
+
+function formatarData(iso) {
+  if (!iso) return '';
+  var p = iso.split('-');
+  return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso;
+}
+
+function calcularIdade(iso) {
+  if (!iso) return '';
+  var p = iso.split('-');
+  if (p.length !== 3) return '';
+  var hoje = new Date();
+  var idade = hoje.getFullYear() - Number(p[0]);
+  var m = (hoje.getMonth() + 1) - Number(p[1]);
+  if (m < 0 || (m === 0 && hoje.getDate() < Number(p[2]))) idade--;
+  return idade >= 0 && idade <= 120 ? String(idade) : '';
+}
+
+/* ---------- comportamento do formulário ---------- */
+function configurarFormulario() {
+  var grupos = [
+    { nome: 'q1', classe: 'q1_opt' },
+    { nome: 'q2', classe: 'q2_opt' },
+    { nome: 'q3', classe: 'q3_opt' },
+    { nome: 'q5', classe: 'q5_opt' },
+    { nome: 'q11', classe: 'q11_opt' }
+  ];
+
+  grupos.forEach(function(grupo) {
+    var opcoes = document.querySelectorAll('.' + grupo.classe);
+    for (var i = 0; i < opcoes.length; i++) {
+      opcoes[i].addEventListener('change', function() {
+        if (this.checked) {
+          var sim = document.querySelector('input[name="' + grupo.nome + '"][value="Sim"]');
+          if (sim) sim.checked = true;
+        }
+      });
+    }
+
+    var radios = document.querySelectorAll('input[name="' + grupo.nome + '"]');
+    for (var j = 0; j < radios.length; j++) {
+      radios[j].addEventListener('change', function() {
+        if (this.value === 'Não') {
+          var marcadas = document.querySelectorAll('.' + grupo.classe + ':checked');
+          for (var k = 0; k < marcadas.length; k++) marcadas[k].checked = false;
+        }
+      });
+    }
+  });
+
+  function atualizarFaixaEtaria() {
+    var v = $('idade').value;
+    if (!v) return;
+    var valor = Number(v) >= 60 ? '60 anos ou mais' : 'Menos de 60 anos';
+    var faixa = document.querySelector('input[name="q17"][value="' + valor + '"]');
+    if (faixa) faixa.checked = true;
+  }
+  $('idade').addEventListener('change', atualizarFaixaEtaria);
+  $('idade').addEventListener('input', atualizarFaixaEtaria);
+
+  // preenche a idade automaticamente a partir da data de nascimento
+  $('nasc').addEventListener('change', function() {
+    var idade = calcularIdade($('nasc').value);
+    if (idade !== '') {
+      $('idade').value = idade;
+      atualizarFaixaEtaria();
+    }
+  });
+}
+configurarFormulario();
+
+/* ---------- coleta de dados ---------- */
+function coletarDados() {
+  var getRadio = function(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  };
+  var getChecks = function(cls) {
+    return Array.prototype.slice.call(document.querySelectorAll('.' + cls + ':checked')).map(function(c) { return c.value; }).join(', ');
+  };
+  var comDetalhe = function(name, cls) {
+    var r = getRadio(name);
+    var det = getChecks(cls);
+    return r + (r === 'Sim' && det ? ' (' + det + ')' : '');
+  };
+
+  return {
+    nome: $('nome').value.trim(),
+    nasc: formatarData($('nasc').value),
+    idade: $('idade').value,
+    tel: $('tel').value.trim(),
+    peso: $('peso').value,
+    altura: $('altura').value,
+    q1: comDetalhe('q1', 'q1_opt'),
+    q2: comDetalhe('q2', 'q2_opt'),
+    q3: comDetalhe('q3', 'q3_opt'),
+    q4: getRadio('q4'),
+    q5: comDetalhe('q5', 'q5_opt'),
+    q6: getRadio('q6'),
+    q7: getRadio('q7'),
+    q8: getRadio('q8'),
+    q9: getRadio('q9'),
+    q10: getRadio('q10'),
+    q11: comDetalhe('q11', 'q11_opt'),
+    q12: getRadio('q12'),
+    q13: getRadio('q13'),
+    q14: getRadio('q14') + ' / Complicação: ' + getRadio('q14b'),
+    q15: getRadio('q15'),
+    q16: getRadio('q16'),
+    q17: getRadio('q17'),
+    obs: $('obs').value.trim()
+  };
+}
+
+/* Estrutura única usada tanto para o texto do WhatsApp quanto para a impressão */
+function montarSecoes() {
+  var d = coletarDados();
+  return [
+    { titulo: 'DADOS PESSOAIS', itens: [
+      ['Nome', d.nome],
+      ['Nascimento', d.nasc],
+      ['Idade', d.idade],
+      ['Telefone', d.tel],
+      ['Peso', d.peso ? d.peso + ' kg' : ''],
+      ['Altura', d.altura ? d.altura + ' m' : '']
+    ]},
+    { titulo: 'HISTÓRICO DE SAÚDE', itens: [
+      ['1. Doença crônica', d.q1],
+      ['2. Doença cardíaca', d.q2],
+      ['3. Doença pulmonar', d.q3],
+      ['4. AVC/convulsões', d.q4],
+      ['5. Alergias', d.q5],
+      ['6. Cirurgia abdominal', d.q6],
+      ['7. Bolsa colostomia/ileostomia', d.q7],
+      ['8. Dificuldade para caminhar', d.q8],
+      ['9. Gravidez', d.q9]
+    ]},
+    { titulo: 'MEDICAMENTOS', itens: [
+      ['10. Uso contínuo', d.q10],
+      ['11. Anticoagulante', d.q11],
+      ['12. Insulina/diabetes', d.q12],
+      ['13. Caneta emagrecimento/diabetes', d.q13]
+    ]},
+    { titulo: 'SEDAÇÃO/ANESTESIA', itens: [
+      ['14. Sedação anterior', d.q14],
+      ['15. Dificuldade acordar anestesia', d.q15],
+      ['16. Prótese dentária móvel', d.q16],
+      ['17. Idade', d.q17]
+    ]},
+    { titulo: 'OBSERVAÇÕES', texto: d.obs || '(nenhuma)' }
+  ];
+}
+
+function montarTexto() {
+  var secoes = montarSecoes();
+  var partes = secoes.map(function(s) {
+    var corpo = s.texto !== undefined
+      ? s.texto
+      : s.itens.map(function(i) { return i[0] + ': ' + i[1]; }).join('\n');
+    return '*' + s.titulo + '*\n' + corpo;
+  });
+  return '*QUESTIONÁRIO PRÉ-COLONOSCOPIA - CLÍNICA BRASÍLIA*\n\n' + partes.join('\n\n');
+}
+
+/* ---------- validação (própria, funciona igual em todo iOS) ---------- */
+function formularioValido() {
+  var form = $('form');
+  var campos = form.querySelectorAll('[required]');
+  var radiosVistos = {};
+
+  for (var i = 0; i < campos.length; i++) {
+    var c = campos[i];
+    var invalido = false;
+    var msg = 'Por favor, preencha todos os campos obrigatórios.';
+
+    if (c.type === 'checkbox') {
+      invalido = !c.checked;
+      msg = 'Marque as confirmações obrigatórias antes de continuar.';
+    } else if (c.type === 'radio') {
+      if (radiosVistos[c.name]) continue;
+      radiosVistos[c.name] = true;
+      invalido = !form.querySelector('input[name="' + c.name + '"]:checked');
+      msg = 'Informe a sua faixa de idade (pergunta 17).';
+    } else {
+      invalido = !String(c.value).replace(/\s/g, '');
+      if (c.id === 'nome') msg = 'Preencha o seu nome completo.';
+      if (c.id === 'nasc') msg = 'Preencha a data de nascimento.';
+    }
+
+    if (invalido) {
+      toast(msg);
+      try { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { c.scrollIntoView(); }
+      if (c.type !== 'radio' && c.focus) { try { c.focus({ preventScroll: true }); } catch (e2) { c.focus(); } }
+      return false;
+    }
+  }
+  return true;
+}
+
+/* ---------- copiar (com fallback para iOS) ---------- */
+function copiarParaTransferencia(texto, cb) {
+  function fallback() {
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px'; // evita zoom automático do iOS
+    document.body.appendChild(ta);
+    try {
+      // Sequência exigida pelo iOS Safari para selecionar texto
+      ta.contentEditable = true;
+      ta.readOnly = false;
+      var range = document.createRange();
+      range.selectNodeContents(ta);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ta.setSelectionRange(0, 999999);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    cb(ok);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(texto).then(function() { cb(true); }, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function copiarTexto() {
+  if (!formularioValido()) return;
+  var texto = montarTexto();
+  copiarParaTransferencia(texto, function(ok) {
+    if (ok) {
+      toast('✅ Texto copiado! Agora cole no WhatsApp.');
+    } else {
+      abrirModal(texto, 'Não foi possível copiar automaticamente. Toque dentro da caixa, selecione tudo e escolha "Copiar".');
+    }
+  });
+}
+
+/* ---------- janela de apoio ---------- */
+var textoAtual = '';
+
+function urlWhatsApp(texto, esquema) {
+  var num = WHATSAPP_CLINICA;
+  if (esquema) {
+    var q = [];
+    if (num) q.push('phone=' + num);
+    if (texto) q.push('text=' + encodeURIComponent(texto));
+    return 'whatsapp://send' + (q.length ? '?' + q.join('&') : '');
+  }
+  return 'https://wa.me/' + num + (texto ? '?text=' + encodeURIComponent(texto) : '');
+}
+
+function abrirUrl(url) {
+  var a = document.createElement('a');
+  a.href = url;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+}
+
+function abrirModal(texto, mensagem) {
+  textoAtual = texto;
+  $('modal-msg').textContent = mensagem || '';
+  var ta = $('modal-texto');
+  ta.value = texto;
+  $('modal').className = 'aberto';
+  $('modal-share').style.display = (navigator.share ? 'block' : 'none');
+  try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+}
+
+function fecharModal() { $('modal').className = ''; }
+
+$('modal-fechar').addEventListener('click', fecharModal);
+$('modal-copiar').addEventListener('click', function() {
+  copiarParaTransferencia(textoAtual, function(ok) {
+    if (ok) {
+      toast('✅ Texto copiado! Agora cole no WhatsApp.');
+    } else {
+      var ta = $('modal-texto');
+      ta.focus();
+      ta.setSelectionRange(0, ta.value.length);
+      toast('Texto selecionado: toque nele e escolha "Copiar".');
+    }
+  });
+});
+$('modal-abrir').addEventListener('click', function() {
+  var url = urlWhatsApp(textoAtual, true);
+  if (url.length > LIMITE_URL) url = urlWhatsApp(null, true);
+  abrirUrl(url);
+});
+$('modal-share').addEventListener('click', function() { compartilharTexto(); });
+
+function compartilharTexto() {
+  var texto = montarTexto();
+  if (navigator.share) {
+    navigator.share({ title: 'Questionário Pré-Colonoscopia', text: texto }).catch(function(err) {
+      if (err && err.name === 'AbortError') return; // usuário cancelou
+      abrirModal(texto, 'Não foi possível abrir o menu de compartilhamento. Copie o texto abaixo.');
+    });
+  } else {
+    abrirModal(texto, 'Copie o texto abaixo e cole onde quiser.');
+  }
+}
+
+/* ---------- WhatsApp ---------- */
+function enviarWhatsApp() {
+  if (!formularioValido()) return;
+  var texto = montarTexto();
+  var url = urlWhatsApp(texto, false);
+
+  // Texto muito longo não cabe num link: orienta copiar e colar
+  if (url.length > LIMITE_URL) {
+    abrirModal(texto, 'Sua mensagem é longa. Toque em "Copiar texto", depois em "Abrir WhatsApp" e cole a mensagem na conversa.');
+    return;
+  }
+
+  var abriu = false;
+  function marcar() { abriu = true; }
+  function aoVisibilidade() { if (document.hidden) abriu = true; }
+  document.addEventListener('visibilitychange', aoVisibilidade);
+  window.addEventListener('pagehide', marcar);
+  window.addEventListener('blur', marcar);
+
+  abrirUrl(url);
+
+  // Se o WhatsApp não assumiu a tela, oferece alternativas
+  setTimeout(function() {
+    document.removeEventListener('visibilitychange', aoVisibilidade);
+    window.removeEventListener('pagehide', marcar);
+    window.removeEventListener('blur', marcar);
+    if (!abriu && !document.hidden) {
+      abrirModal(texto, 'Não conseguimos abrir o WhatsApp automaticamente. Use uma das opções abaixo.');
+    }
+  }, 2500);
+}
+
+/* ---------- impressão ---------- */
+function montarResumo() {
+  var raiz = $('resumo-conteudo');
+  while (raiz.firstChild) raiz.removeChild(raiz.firstChild);
+
+  function el(tag, texto, cls) {
+    var e = document.createElement(tag);
+    if (texto !== undefined) e.textContent = texto;
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  raiz.appendChild(el('h1', 'CLÍNICA BRASÍLIA'));
+  raiz.appendChild(el('h1', 'Questionário Pré-Colonoscopia'));
+  var agora = new Date();
+  raiz.appendChild(el('div', 'Emitido em ' + agora.toLocaleDateString('pt-BR') + ' às ' +
+    ('0' + agora.getHours()).slice(-2) + ':' + ('0' + agora.getMinutes()).slice(-2), 'emissao'));
+
+  montarSecoes().forEach(function(s) {
+    raiz.appendChild(el('h2', s.titulo));
+    if (s.texto !== undefined) {
+      var p = el('p', s.texto);
+      p.style.whiteSpace = 'pre-wrap';
+      p.style.fontSize = '14px';
+      raiz.appendChild(p);
+    } else {
+      var tabela = document.createElement('table');
+      s.itens.forEach(function(item) {
+        var tr = document.createElement('tr');
+        tr.appendChild(el('td', item[0]));
+        tr.appendChild(el('td', item[1] || '—'));
+        tabela.appendChild(tr);
+      });
+      raiz.appendChild(tabela);
+    }
+  });
+
+  raiz.appendChild(el('h2', 'CONFIRMAÇÕES'));
+  var conf = document.createElement('table');
+  [
+    ['Recebeu orientações do preparo intestinal', $('conf1').checked ? 'Sim' : 'Não'],
+    ['Virá com acompanhante adulto', $('conf2').checked ? 'Sim' : 'Não'],
+    ['Declara que as informações são verdadeiras', $('decl').checked ? 'Sim' : 'Não']
+  ].forEach(function(item) {
+    var tr = document.createElement('tr');
+    tr.appendChild(el('td', item[0]));
+    tr.appendChild(el('td', item[1]));
+    conf.appendChild(tr);
+  });
+  raiz.appendChild(conf);
+  raiz.appendChild(el('div', 'Assinatura do paciente', 'assinatura'));
+}
+
+var posicaoAntes = 0;
+
+function imprimirQuestionario() {
+  posicaoAntes = window.pageYOffset || document.documentElement.scrollTop || 0;
+  montarResumo();
+  document.body.classList.add('modo-resumo');
+  window.scrollTo(0, 0);
+
+  // Dá tempo para o Safari redesenhar a tela antes de abrir a impressão
+  setTimeout(function() {
+    if (typeof window.print === 'function') {
+      try { window.print(); } catch (e) {
+        toast('Para imprimir: toque em Compartilhar no Safari e escolha Imprimir.');
+      }
+    } else {
+      toast('Para imprimir: toque em Compartilhar no Safari e escolha Imprimir.');
+    }
+  }, 400);
+}
+
+function voltarFormulario() {
+  document.body.classList.remove('modo-resumo');
+  window.scrollTo(0, posicaoAntes);
+}
+
+</script>
+</body>
+</html>
